@@ -1,0 +1,72 @@
+//this code was written with the help of AI
+//libaries to include
+#include <GxEPD2_BW.h>
+#include <Adafruit_GFX.h>
+#include <Fonts/FreeMonoBold9pt7b.h>
+
+// Display connections
+//don't have inputs yet, but they would go below here next to the defined inputs:
+#define EPD_CS    
+#define EPD_DC     
+#define EPD_RST    
+#define EPD_BUSY   
+
+// Initialize display
+GxEPD2_BW<GxEPD2_266_GDEY0266T90,
+          GxEPD2_266_GDEY0266T90::HEIGHT>
+display(
+  GxEPD2_266_GDEY0266T90(
+    EPD_CS, EPD_DC, EPD_RST, EPD_BUSY
+  )
+);
+
+void setup()
+{
+  Serial.begin(9600);
+
+  // Start display
+  display.init(115200);
+
+  // Set screen orientation
+  display.setRotation(1);
+
+  // Draw screen
+  display.setFullWindow();
+  display.firstPage();
+
+  do
+  {
+    display.fillScreen(GxEPD_WHITE);
+
+    // Title
+    display.setTextColor(GxEPD_BLACK);
+    display.setFont(&FreeMonoBold9pt7b);
+
+    display.setCursor(10, 25);
+    display.print("TO DO");
+
+    // Divider lines that seperate each layer of text
+    display.drawLine(10, 35, 285, 35, GxEPD_BLACK);
+
+    // Main message
+    display.setFont(NULL);
+    display.setCursor(10, 60);
+    display.print("Homework");
+
+    display.setCursor(10, 85);
+    display.print("Chores");
+
+    display.setCursor(10, 115);
+    display.print("Emails");
+
+  }
+  while (display.nextPage());
+
+  // Put display into sleep mode
+  display.hibernate();
+}
+
+void loop()
+{
+  // Nothing needed yet
+}
